@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Palermo Table — Hearty Vegan &amp; Mediterranean Cooking</title>
+<link rel="stylesheet" href="css/styles.css?v=8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%AB%92%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand" id="brandHome" title="Back to all recipes">
+      <div class="brand-mark">🫒</div>
+      <div class="brand-text">
+        <h1>The Palermo Table</h1>
+        <p>Hearty vegan &amp; Mediterranean cooking, made for us</p>
+      </div>
+    </div>
+    <nav class="main-nav" id="mainNav">
+      <button class="nav-btn active" data-view="recipes">🍽️ Recipes</button>
+      <button class="nav-btn" data-view="planner">📅 Meal Prep</button>
+      <button class="nav-btn" data-view="basics">📖 Basics</button>
+      <button class="nav-btn" data-view="favorites">❤️ Favorites</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ RECIPES VIEW ============ -->
+  <section id="view-recipes" class="view active">
+    <div class="controls">
+      <div class="search-row">
+        <input type="search" id="searchBox" placeholder="Search recipes, ingredients… (try &quot;chickpea&quot; or &quot;salmon&quot;)" autocomplete="off">
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="cat-tabs" id="catTabs">
+        <button class="cat-tab active" data-cat="all">All</button>
+        <button class="cat-tab" data-cat="breakfast">☀️ Breakfast</button>
+        <button class="cat-tab" data-cat="lunch">🥗 Lunch</button>
+        <button class="cat-tab" data-cat="dinner">🍲 Dinner</button>
+        <button class="cat-tab" data-cat="snack">🥜 Snacks</button>
+      </div>
+      <div class="chip-row" id="chipRow"><!-- filter chips rendered by JS --></div>
+    </div>
+    <div class="recipe-grid" id="recipeGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <p>😔 No recipes match those filters.</p>
+      <button class="btn btn-secondary" id="clearFilters">Clear all filters</button>
+    </div>
+  </section>
+
+  <!-- ============ PLANNER VIEW ============ -->
+  <section id="view-planner" class="view">
+    <div class="planner-intro">
+      <h2>📅 Weekly Meal Prep Planner</h2>
+      <p>Pick how many days, how much variety you want, and what proteins to include — then let the planner build your week, your grocery list, and your cook-day game plan.</p>
+    </div>
+    <div class="planner-controls card" id="plannerControls">
+      <div class="pc-grid">
+        <div class="pc-field">
+          <label>Days to plan</label>
+          <div class="seg" id="segDays">
+            <button data-val="5">5 days</button>
+            <button data-val="7" class="active">7 days</button>
+          </div>
+        </div>
+        <div class="pc-field">
+          <label>People eating</label>
+          <div class="seg" id="segPeople">
+            <button data-val="1">1</button>
+            <button data-val="2" class="active">2</button>
+            <button data-val="3">3</button>
+            <button data-val="4">4</button>
+          </div>
+        </div>
+        <div class="pc-field">
+          <label>☀️ Breakfast variety</label>
+          <select id="varBreakfast">
+            <option value="1">One recipe all week (easiest prep)</option>
+            <option value="2" selected>Two recipes (split the week)</option>
+            <option value="3">Three recipes</option>
+            <option value="max">Different most days</option>
+          </select>
+        </div>
+        <div class="pc-field">
+          <label>🥗 Lunch variety</label>
+          <select id="varLunch">
+            <option value="1">One recipe all week (easiest prep)</option>
+            <option value="2" selected>Two recipes (split the week)</option>
+            <option value="3">Three recipes</option>
+            <option value="max">Different most days</option>
+          </select>
+        </div>
+        <div class="pc-field">
+          <label>🍲 Dinner variety</label>
+          <select id="varDinner">
+            <option value="1">One recipe all week (easiest prep)</option>
+            <option value="2">Two recipes (split the week)</option>
+            <option value="3" selected>Three recipes</option>
+            <option value="max">Different most days</option>
+          </select>
+        </div>
+        <div class="pc-field">
+          <label>Weekly snacks to prep</label>
+          <select id="snackCount">
+            <option value="0">None</option>
+            <option value="2" selected>2 snacks</option>
+            <option value="3">3 snacks</option>
+            <option value="4">4 snacks</option>
+          </select>
+        </div>
+      </div>
+      <div class="pc-toggles">
+        <label class="toggle"><input type="checkbox" id="togFish" checked> <span>🐟 Include fish dinners <small>(heart-healthy omega-3s — aim for 2×/week)</small></span></label>
+        <label class="toggle"><input type="checkbox" id="togChicken"> <span>🍗 Include chicken dinners</span></label>
+        <label class="toggle"><input type="checkbox" id="togRedMeat" checked> <span>🥩 One red meat night this week <small>(lean cuts only, cooked fresh that day)</small></span></label>
+        <label class="toggle"><input type="checkbox" id="togVeganOnly"> <span>🌱 Strict vegan only <small>(no eggs, dairy, or fish)</small></span></label>
+      </div>
+      <div class="pc-actions">
+        <button class="btn btn-primary btn-lg" id="btnGenerate">✨ Build My Week</button>
+        <button class="btn btn-secondary" id="btnReroll" hidden>🎲 Shuffle everything</button>
+      </div>
+    </div>
+    <div id="planResult"></div>
+  </section>
+
+  <!-- ============ BASICS VIEW ============ -->
+  <section id="view-basics" class="view">
+    <div class="planner-intro">
+      <h2>📖 Kitchen Basics</h2>
+      <p>The building blocks: cooking dried beans and chickpeas from scratch, rice cooker grains, tofu that's actually crispy, go-to sauces, and how to plan a blood-sugar-friendly plate.</p>
+    </div>
+    <div class="basics-grid" id="basicsGrid"></div>
+  </section>
+
+  <!-- ============ FAVORITES VIEW ============ -->
+  <section id="view-favorites" class="view">
+    <div class="planner-intro">
+      <h2>❤️ Our Favorites</h2>
+      <p>Tap the heart on any recipe to save it here.</p>
+    </div>
+    <div class="recipe-grid" id="favGrid"></div>
+    <div class="empty-state" id="favEmpty" hidden>
+      <p>No favorites yet — tap the ❤️ on recipes you love and they'll collect here.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ RECIPE DETAIL OVERLAY ============ -->
+<div class="overlay" id="recipeOverlay" hidden>
+  <div class="overlay-panel" id="recipePanel"><!-- rendered by JS --></div>
+</div>
+
+<!-- ============ BASICS DETAIL OVERLAY ============ -->
+<div class="overlay" id="basicsOverlay" hidden>
+  <div class="overlay-panel" id="basicsPanel"><!-- rendered by JS --></div>
+</div>
+
+<footer class="site-footer">
+  <p>Made with ❤️ for our family · Every ingredient available at the Clinton Walmart &amp; Aldi</p>
+  <p class="fine-print">Recipes are designed to be low in added sugar and saturated fat and high in fiber, but this app isn't medical advice — keep working with your doctor or a registered dietitian, especially while triglycerides and A1C are elevated.</p>
+</footer>
+
+<script src="data/recipes.js?v=8"></script>
+<script src="data/basics.js?v=8"></script>
+<script src="data/photos.js?v=8"></script>
+<script src="js/svg.js?v=8"></script>
+<script src="js/planner.js?v=8"></script>
+<script src="js/app.js?v=8"></script>
+</body>
+</html>
